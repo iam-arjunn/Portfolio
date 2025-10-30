@@ -1,4 +1,4 @@
-name: 📊 Update Project Status
+name:  Update Project Status
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
     - cron: "0 0 * * 0" # every Sunday 00:00 UTC
 
 permissions:
-  contents: read  # push handled manually with your PAT
+  contents: read  # Push handled manually using PAT
 
 jobs:
   update-status:
@@ -41,6 +41,7 @@ jobs:
             echo "auto=false" >> $GITHUB_OUTPUT
           else
             echo "auto=true" >> $GITHUB_OUTPUT
+          fi
 
       - name: Determine new status
         id: status
@@ -72,6 +73,8 @@ jobs:
         run: |
           STATUS="${{ steps.status.outputs.status }}"
           NOW="${{ steps.status.outputs.now }}"
+
+          # Update the placeholders
           sed -i "s|<!--STATUS-->.*<!--/STATUS-->|<!--STATUS-->${STATUS}<!--/STATUS-->|" README.md
           sed -i "s|<!--DATE-->.*<!--/DATE-->|<!--DATE-->${NOW}<!--/DATE-->|" README.md
 
