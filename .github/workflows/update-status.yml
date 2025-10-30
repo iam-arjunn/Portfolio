@@ -1,4 +1,4 @@
-name: Update Project Status
+name: 📊 Update Project Status
 
 on:
   workflow_dispatch:
@@ -14,9 +14,10 @@ on:
           - Blocked
 
   schedule:
-    - cron: "0 0 * * 0" # runs every Sunday at midnight UTC to check for inactivity
+    - cron: "0 0 * * 0" # every Sunday 00:00 UTC
+
 permissions:
-  contents: write
+  contents: read  # push handled manually with your PAT
 
 jobs:
   update-status:
@@ -33,39 +34,32 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Determine if auto-run (for inactivity check)
+      - name: Detect run context
         id: context
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "auto=false" >> $GITHUB_OUTPUT
           else
             echo "auto=true" >> $GITHUB_OUTPUT
-          fi
 
-      - name: Determine new status and date
+      - name: Determine new status
         id: status
         run: |
-          # Current date
           NOW=$(date -u +"%Y-%m-%d")
-
-          # Default values
           STATUS="${{ github.event.inputs.status }}"
           AUTO="${{ steps.context.outputs.auto }}"
 
-          # Check for inactivity only if auto-run
           if [ "$AUTO" = "true" ]; then
             LAST_COMMIT_DATE=$(git log -1 --format=%cI)
             LAST_COMMIT_SECS=$(date -d "$LAST_COMMIT_DATE" +%s)
             NOW_SECS=$(date -d "$NOW" +%s)
             DIFF_DAYS=$(( (NOW_SECS - LAST_COMMIT_SECS) / 86400 ))
 
-            # Get current status from README
             CURRENT_STATUS=$(grep -oP '(?<=<!--STATUS-->).*(?=<!--/STATUS-->)' README.md | xargs)
 
-            # Freeze if > 90 days inactivity and still "In Progress"
             if [ "$DIFF_DAYS" -gt 90 ] && [ "$CURRENT_STATUS" = "In Progress" ]; then
               STATUS="Frozen"
-              echo "Project has been inactive for $DIFF_DAYS days → setting status to Frozen"
+              echo "Project inactive for $DIFF_DAYS days → setting to Frozen"
             else
               STATUS="$CURRENT_STATUS"
             fi
@@ -74,16 +68,16 @@ jobs:
           echo "status=$STATUS" >> $GITHUB_OUTPUT
           echo "now=$NOW" >> $GITHUB_OUTPUT
 
-      - name: Update README with new status and date
+      - name: Update README
         run: |
           STATUS="${{ steps.status.outputs.status }}"
           NOW="${{ steps.status.outputs.now }}"
-
-          # Replace placeholders in README.md
           sed -i "s|<!--STATUS-->.*<!--/STATUS-->|<!--STATUS-->${STATUS}<!--/STATUS-->|" README.md
           sed -i "s|<!--DATE-->.*<!--/DATE-->|<!--DATE-->${NOW}<!--/DATE-->|" README.md
 
       - name: Commit and push changes
+        env:
+          TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
           git add README.md
           if git diff-index --quiet HEAD; then
@@ -91,5 +85,5 @@ jobs:
           else
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
             git commit -m "Update status: ${{ steps.status.outputs.status }} ($TIMESTAMP)"
-            git push origin main
+            git push https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git HEAD:main
           fi
