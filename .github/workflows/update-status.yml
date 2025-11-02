@@ -16,7 +16,7 @@ on:
   schedule:
     - cron: "0 0 * * 0" # every Sunday 00:00 UTC
 
-# ✅ Give write access so workflow can push changes
+# ✅ Give write access so workflow can commit and push
 permissions:
   contents: write
 
@@ -25,19 +25,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ✅ 1. Checkout the repository
+      # ✅ 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # ✅ 2. Configure Git identity
+      # ✅ 2. Setup Git identity for commits
       - name: Setup Git
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      # ✅ 3. Detect run context (manual or automatic)
+      # ✅ 3. Detect run context (manual or scheduled)
       - name: Detect run context
         id: context
         run: |
@@ -47,7 +47,7 @@ jobs:
             echo "auto=true" >> $GITHUB_OUTPUT
           fi
 
-      # ✅ 4. Determine the new status
+      # ✅ 4. Determine the new project status
       - name: Determine new status
         id: status
         run: |
@@ -74,7 +74,7 @@ jobs:
           echo "status=$STATUS" >> $GITHUB_OUTPUT
           echo "now=$NOW" >> $GITHUB_OUTPUT
 
-      # ✅ 5. Update the README placeholders
+      # ✅ 5. Update README placeholders
       - name: Update README
         run: |
           STATUS="${{ steps.status.outputs.status }}"
@@ -83,18 +83,17 @@ jobs:
           sed -i "s|<!--STATUS-->.*<!--/STATUS-->|<!--STATUS-->${STATUS}<!--/STATUS-->|" README.md
           sed -i "s|<!--DATE-->.*<!--/DATE-->|<!--DATE-->${NOW}<!--/DATE-->|" README.md
 
-      # ✅ 6. Commit and push the changes
+      # ✅ 6. Commit and push changes back to main
       - name: Commit and push changes
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git add README.md
-
           if git diff-index --quiet HEAD; then
             echo "No changes to commit."
           else
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
             git commit -m "Update status: ${{ steps.status.outputs.status }} ($TIMESTAMP)"
-            # ✅ Use the built-in GITHUB_TOKEN and correct repo path (no trailing slash)
+            echo "Pushing changes to ${{ github.repository }}..."
             git push https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git HEAD:main
           fi
