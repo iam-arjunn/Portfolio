@@ -14,26 +14,30 @@ on:
           - Blocked
 
   schedule:
-    - cron: "0 0 * * 0" 
+    - cron: "0 0 * * 0" # every Sunday 00:00 UTC
 
+# ✅ Give write access so workflow can push changes
 permissions:
-  contents: write  
+  contents: write
 
 jobs:
   update-status:
     runs-on: ubuntu-latest
 
     steps:
+      # ✅ 1. Checkout the repository
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      # ✅ 2. Configure Git identity
       - name: Setup Git
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
+      # ✅ 3. Detect run context (manual or automatic)
       - name: Detect run context
         id: context
         run: |
@@ -43,6 +47,7 @@ jobs:
             echo "auto=true" >> $GITHUB_OUTPUT
           fi
 
+      # ✅ 4. Determine the new status
       - name: Determine new status
         id: status
         run: |
@@ -69,6 +74,7 @@ jobs:
           echo "status=$STATUS" >> $GITHUB_OUTPUT
           echo "now=$NOW" >> $GITHUB_OUTPUT
 
+      # ✅ 5. Update the README placeholders
       - name: Update README
         run: |
           STATUS="${{ steps.status.outputs.status }}"
@@ -77,15 +83,18 @@ jobs:
           sed -i "s|<!--STATUS-->.*<!--/STATUS-->|<!--STATUS-->${STATUS}<!--/STATUS-->|" README.md
           sed -i "s|<!--DATE-->.*<!--/DATE-->|<!--DATE-->${NOW}<!--/DATE-->|" README.md
 
+      # ✅ 6. Commit and push the changes
       - name: Commit and push changes
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git add README.md
+
           if git diff-index --quiet HEAD; then
             echo "No changes to commit."
           else
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
             git commit -m "Update status: ${{ steps.status.outputs.status }} ($TIMESTAMP)"
+            # ✅ Use the built-in GITHUB_TOKEN and correct repo path (no trailing slash)
             git push https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git HEAD:main
           fi
