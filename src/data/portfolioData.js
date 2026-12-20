@@ -4,7 +4,7 @@ export const PROFILE = {
     'Senior Analyst @ Accenture',
   subHeadline: 'AI Application Engineer | SAP BTP Developer | Generative AI Developer',
   location: 'Chennai, Tamil Nadu, India',
-  photo: '${import.meta.env.BASE_URL}assets/your-photo.jpg',
+  photo: './assets/your-photo.jpg',
   email: 'arjun.n.social.media@gmail.com',
   linkedin: 'https://www.linkedin.com/in/n-arjun/',
   github: 'https://github.com/iam-arjunn',
@@ -18,7 +18,7 @@ export const PROFILE = {
 export const EXPERIENCE = [
   {
     company: 'Accenture',
-    logo: '${import.meta.env.BASE_URL}assets/accenture.png', // Add your accenture-logo.png to public${import.meta.env.BASE_URL}assets/
+    logo: './assets/accenture.png', // Add your accenture-logo.png to public./assets/
     location: 'Chennai, Tamil Nadu, India · Hybrid',
     duration: 'Oct 2026 - Present',
     roles: [
@@ -31,7 +31,7 @@ export const EXPERIENCE = [
   },
   {
     company: 'Deloitte',
-    logo: '${import.meta.env.BASE_URL}assets/deloitte.png',
+    logo: './assets/deloitte.png',
     location: 'Coimbatore, Tamil Nadu, India · On-site',
     duration: '2 yrs 3 mos',
     roles: [
@@ -52,7 +52,7 @@ export const EXPERIENCE = [
 export const EDUCATION = [
   {
     institution: 'PSG College of Technology',
-    logo: '${import.meta.env.BASE_URL}assets/psg-college-logo.jpg',
+    logo: './assets/psg-college-logo.jpg',
     location: 'Coimbatore, Tamil Nadu, India',
     degree: 'Bachelor of Engineering – BE, Production',
     period: '2020 – 2024',
@@ -60,34 +60,34 @@ export const EDUCATION = [
   },
 ];
 
-// Certifications with photo support (place badge/certificate images in public${import.meta.env.BASE_URL}assets/)
+// Certifications with photo support (place badge/certificate images in public./assets/)
 export const CERTIFICATIONS = [
   {
     title: 'SAP Certified – Joule Studio Developer',
     issuer: 'SAP',
     date: 'Nov 2026',
-    image: '${import.meta.env.BASE_URL}assets/cert-joule.jpg',
+    image: './assets/cert-joule.jpg',
     credentialUrl: 'https://www.credly.com/badges/53697ba4-f363-4fff-8efd-da7e176577d3/public_url',
   },
   {
     title: 'SAP Certified – Back-End Developer – SAP Cloud Application Programming Model',
     issuer: 'SAP',
     date: 'Jul 2026',
-    image: '${import.meta.env.BASE_URL}assets/cert-cap.jpg',
+    image: './assets/cert-cap.jpg',
     credentialUrl: 'https://www.credly.com/badges/a2af913e-3f61-477a-bf0b-c5423cd973bd/public_url',
   },
   {
     title: 'SAP Certified – SAP Generative AI Developer',
     issuer: 'SAP',
     date: 'May 2026',
-    image: '${import.meta.env.BASE_URL}assets/cert-genai.jpg',
+    image: './assets/cert-genai.jpg',
     credentialUrl: 'https://www.credly.com/badges/820e61e8-e1e0-4716-b238-75d9b7e2af35/public_url',
   },
   {
     title: 'Google Certified Partner Specialist – Gemini Enterprise Agent Development',
     issuer: 'Google',
     date: '2026',
-    image: '${import.meta.env.BASE_URL}assets/cert-gemini.jpg',
+    image: './assets/cert-gemini.jpg',
     credentialUrl: 'https://www.credly.com/badges/b0bc86b9-200b-4049-b190-02ccc2143bfb/public_url',
   },
 ];
@@ -96,61 +96,61 @@ export const CERTIFICATIONS = [
 export const SKILLS = [
   {
     name: 'SAP BTP',
-    logo: '${import.meta.env.BASE_URL}assets/sap.png',
+    logo: './assets/sap.png',
     certification: 'SAP BTP Training – From Basics to Advanced [Hands-on]',
     credentialUrl: 'https://www.udemy.com/certificate/UC-435b65b0-c8f8-4f38-a85b-be2db32372f3/',
   },
   {
     name: 'Artificial Intelligence',
-    logo: '${import.meta.env.BASE_URL}assets/ai.png',
+    logo: './assets/ai.png',
     certification: 'Introduction to Artificial Neural Network and Deep Learning',
     credentialUrl: 'https://www.udemy.com/certificate/UC-b9692f36-9123-410a-9bf3-7c9d765c6a41/',
   },
   {
     name: 'Python',
-    logo: '${import.meta.env.BASE_URL}assets/python.png',
+    logo: './assets/python.png',
     certification: 'Object Oriented Programming using Python + Pycharm Hands-on',
     credentialUrl: 'https://www.udemy.com/certificate/UC-d0f8d80a-d73d-43eb-b762-a7c3930f855a/',
   },
   {
     name: 'JavaScript',
-    logo: '${import.meta.env.BASE_URL}assets/javascript.png',
+    logo: './assets/javascript.png',
     certification: 'Object-Oriented Programming in JavaScript',
     credentialUrl: 'https://www.udemy.com/certificate/UC-1e130944-1653-4ce7-963a-631e3bb96c6d/',
   },
   {
     name: 'FastAPI',
-    logo: '${import.meta.env.BASE_URL}assets/fastapi.png',
+    logo: './assets/fastapi.png',
     certification: 'Understanding APIs and RESTful APIs Crash Course',
     credentialUrl: 'https://www.udemy.com/certificate/UC-889bc7e2-603b-4025-9382-1f69b2488ac4/',
   },
   {
     name: 'SAP UI5',
-    logo: '${import.meta.env.BASE_URL}assets/sap-ui5.png',
+    logo: './assets/sap-ui5.png',
     certification: 'Developing SAP UI5 apps using Fiori Elements (WebIDE & SBAS)',
     credentialUrl: 'https://www.udemy.com/certificate/UC-1b092038-bafb-4f1d-ad6b-9e7a86251864/',
   },
   {
     name: 'SAP Build Process Automation',
-    logo: '${import.meta.env.BASE_URL}assets/sap.png',
+    logo: './assets/sap.png',
     certification: 'Learn SAP BTP Workflow with SAP Build Apps [Hands-On]',
     credentialUrl: 'https://www.udemy.com/certificate/UC-de9d8d3b-105f-45ba-bb19-d26e0c7d54e3/',
   },
   {
     name: 'Java',
-    logo: '${import.meta.env.BASE_URL}assets/java.png',
+    logo: './assets/java.png',
     certification: 'Java Basics',
     credentialUrl: 'https://www.hackerrank.com/certificates/fed25eb376c6',
   },
   {
     name: 'SQL',
-    logo: '${import.meta.env.BASE_URL}assets/sql.png',
+    logo: './assets/sql.png',
     certification: 'SQL Programming Basics',
     credentialUrl: 'https://www.udemy.com/certificate/UC-fde3c8a0-16e9-45c4-8ade-f014007363ea/',
   },
   {
     name: 'DevOps',
-    logo: '${import.meta.env.BASE_URL}assets/devops.png',
+    logo: './assets/devops.png',
     certification: 'DevOps, CI/CD(Continuous Integration/Delivery) for Beginners',
     credentialUrl: 'https://www.udemy.com/certificate/UC-407db0d9-03d3-4599-931c-7c4ba416dbed/',
   }
@@ -165,10 +165,10 @@ export const AWARDS = [
     description:
       'Honored for academic performance, securing 2nd place in the 4th semester, 3rd place in the 5th semester, and 1st place in the 6th and 7th semesters.',
     images: [
-      '${import.meta.env.BASE_URL}assets/psg-award-1.png',
-      '${import.meta.env.BASE_URL}assets/psg-award-2.png',
-      '${import.meta.env.BASE_URL}assets/psg-award-3.png',
-      '${import.meta.env.BASE_URL}assets/psg-award-4.png',
+      './assets/psg-award-1.png',
+      './assets/psg-award-2.png',
+      './assets/psg-award-3.png',
+      './assets/psg-award-4.png',
     ],
   },
   {
@@ -177,7 +177,7 @@ export const AWARDS = [
     description:
       'Awarded in recognition of outstanding contribution and demonstrating the value of Commitment to Talent.',
     images: [
-      '${import.meta.env.BASE_URL}assets/dot-of-frame.jpg', // Single photo example — add your image in public${import.meta.env.BASE_URL}assets/
+      './assets/dot-of-frame.jpg', // Single photo example — add your image in public./assets/
     ],
   },
   {
@@ -186,7 +186,7 @@ export const AWARDS = [
     description:
       'Awarded in recognition of outstanding performance and exceptional contributions during my initial tenure at Deloitte. Recognized for demonstrating strong ownership, high-quality delivery, and a commitment to excellence.',
     images: [
-      '${import.meta.env.BASE_URL}assets/rising-star.jpg', // Single photo example — add your image in public${import.meta.env.BASE_URL}assets/
+      './assets/rising-star.jpg', // Single photo example — add your image in public./assets/
     ],
   },
 ];
