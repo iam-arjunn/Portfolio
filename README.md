@@ -1,3 +1,5 @@
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen) ![Category](https://img.shields.io/badge/Category-Project-blue)
+
 # Personal Portfolio
 
 A clean, responsive personal portfolio website built with vanilla **HTML**, modular **CSS**, and **JavaScript** to showcase skills, experience, education, publications, awards, and contact information.
