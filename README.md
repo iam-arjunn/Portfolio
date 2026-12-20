@@ -1,9 +1,6 @@
-# Arjun N — Portfolio
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen) ![Category](https://img.shields.io/badge/Category-Project-blue)
 
-![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/Deployed_on-GitHub_Pages-181717?logo=github)
+# Arjun N — Portfolio
 
 A modern, responsive personal portfolio built with **React 18**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**, showcasing my work as a **Senior Analyst @ Accenture**, **SAP BTP Developer**, and **AI Application Engineer**.
 
